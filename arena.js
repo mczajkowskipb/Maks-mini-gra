@@ -261,13 +261,13 @@ function krok(dt){
   // boty i boss
   g.sp-=dt;if(g.zost>0&&g.sp<=0&&g.bo.length<(u.bk?Math.min(12,5+Math.ceil(g.fala/2)):6)){nowyBot();g.zost--;g.sp=R(.35,.9)}
   if(!g.zost&&!g.bo.length&&u.boss&&!g.byl&&!g.czek){g.byl=true;g.nb++;const lv=u.bk?g.nb:1;{const B=nowyBoss(lv);if(u.bk&&(u.boss.auto||u.boss.n==='Szeryf')){u.boss.auto=1;u.boss.n=IMIONA[B.k]}g.bo.push(B)}tekst('BOSS: '+u.boss.n,W/2,H/2-40,'#ff7eb6',38);ton(90,.9,'sawtooth',.08,45)}
-  for(const b of g.bo){b.f+=dt*6;b.hit-=dt;b.cd-=dt;let a=Math.atan2(p.y-b.y,p.x-b.x)+Math.sin(b.f*.4)*.5,mn=1;const d=dist(b,p),sw=swiat();if(sw)[a,mn]=ruch(b,a,d,dt);if(g.nie>0)a=b.f*.45;if(b.spir&&g.nie>0)b.spir=null;if(b.spir){b.spir.t-=dt;if(b.spir.t<=0){b.spir.t=.07;strzalWroga(b,b.spir.a,185);strzalWroga(b,b.spir.a+Math.PI,185);b.spir.a+=b.spir.k*.42;if(--b.spir.n<=0)b.spir=null}}
+  for(const b of g.bo){b.f+=dt*6;b.hit-=dt;b.cd-=dt;let a=Math.atan2(p.y-b.y,p.x-b.x)+Math.sin(b.f*.4)*.5,mn=1;const d=dist(b,p),sw=swiat();if(sw)[a,mn]=ruch(b,a,d,dt);if(g.nie>0)a=b.f*.45;if(b.spir&&(g.nie>0||b.klej>0))b.spir=null;if(b.spir){b.spir.t-=dt;if(b.spir.t<=0){b.spir.t=.07;strzalWroga(b,b.spir.a,185);strzalWroga(b,b.spir.a+Math.PI,185);b.spir.a+=b.spir.k*.42;if(--b.spir.n<=0)b.spir=null}}
     if(b.szron>0){b.szron-=dt;b.szt-=dt;if(b.szt<=0){b.szt+=.5;rana(b,5);iskry(b.x,b.y,'#9be8ff',4,70)}}
     b.zim=Math.max(0,(b.zim||0)-dt);b.klej=Math.max(0,(b.klej||0)-dt);const v=(sw?b.v*mn:b.str&&d<170?0:b.v)*(b.zim>0?(b.boss?.6:.3):1)*(b.klej>0?0:1);b.x+=Math.cos(a)*v*dt;b.y+=Math.sin(a)*v*dt;
     if(b.bum&&d<b.r+17&&b.hp>0){b.hp=0;wybuch(b.x,b.y,55);}
     if(d<b.r+15&&!(b.klej>0)&&!(g.nie>0)){boli(Math.round(((b.boss?20:10)+(u.bk?5:0))*(b.sila||1)));b.x-=Math.cos(a)*(b.boss?0:30);b.y-=Math.sin(a)*(b.boss?0:30)}
     if(!b.lata)odepchnij(b,b.r,(b.boss?400:25)*dt);
-    if(b.cd<=0&&(b.str||b.boss)&&!(g.nie>0)){const vs=(u.bk?185:135)*1.12;
+    if(b.cd<=0&&(b.str||b.boss)&&!(g.nie>0)&&!(b.klej>0)){const vs=(u.bk?185:135)*1.12;
       if(b.boss){b.cd=Math.max(sw?.95:.65,(b.hp<b.mx/2?1.1:1.7)-(u.bk?.2:0)-(sw?.03:.07)*(b.lvl-1))*(sw?R(.8,1.5):1);atakBossa(b,vs)}
       else{b.cd=(sw?R(.9,2.7):R(1.4,2.2))*(u.bk?.55:1);const n=b.ile||1,q=Math.atan2(p.y-b.y,p.x-b.x)+(sw?R(-.16,.16):0)-(n-1)*.14;for(let i=0;i<n;i++)strzalWroga(b,q+i*.28,vs*(sw?R(.8,1.25):1))}}}
   for(let i=0;i<g.bo.length;i++)for(let j=i+1;j<g.bo.length;j++){const a=g.bo[i],b=g.bo[j],d=dist(a,b)||1,o=(a.r+b.r-d)/2;if(o>0){const q=(a.x-b.x)/d*o,w=(a.y-b.y)/d*o;a.x+=q;a.y+=w;b.x-=q;b.y-=w}}
