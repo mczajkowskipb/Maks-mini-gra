@@ -47,7 +47,7 @@ function odepchnij(o,r,sila=0){for(const m of g.mur.values()){const q=styk(m,o),
   if(d>0){o.x=q.x+(o.x-q.x)/d*r;o.y=q.y+(o.y-q.y)/d*r}else{const a=Math.atan2(o.y-m.y*K-20,o.x-m.x*K-20);o.x+=Math.cos(a)*r;o.y+=Math.sin(a)*r}}}
 // E: ściana tam, gdzie celujesz; jeśli już stoi, zabierasz ją
 function buduj(usun){const p=g.p;if(g.kon||g.t<1.2)return;for(const o of[36,50,64]){let X=Math.floor((p.x+Math.cos(p.a)*o)/K),Y=Math.floor((p.y+Math.sin(p.a)*o)/K);X=Math.min(KX-1,Math.max(0,X));Y=Math.min(KY-1,Math.max(0,Y));const m=g.mur.get(X+','+Y);
-  if(usun?!m:m)continue;if(usun){g.mur.delete(X+','+Y);g.bud++;ton(260,.1,'square',.04,160);return}
+  if(usun?!m:m)continue;if(usun){g.mur.delete(X+','+Y);ton(260,.1,'square',.04,160);return}
   if(!g.bud)continue;if(postaw(X,Y,u.mat)){g.bud--;ton(200,.12,'square',.06,420);return}}
   if(!usun&&!g.bud&&!(g.brak>g.t)){g.brak=g.t+1;tekst('BRAK ŚCIAN',p.x,p.y-28,'#ff8a80')}}
 function wybuch(X,Y,r=75,dmg=0){ton(r>=130?70:95,r>=130?.45:.25,'sawtooth',.08,r>=130?30:45);g.fale.push({x:X,y:Y,r:0,m:r,z:1});const d=r>=130;iskry(X,Y,'#ffb142',d?40:22,d?420:260);if(d)iskry(X,Y,'#ff5252',20,300);g.trz=d?14:8;ton(d?110:160,d?.6:.35,'sawtooth',.08,d?25:40);if(dmg)for(const b of g.bo)if(dist(b,{x:X,y:Y})<r+b.r)rana(b,dmg)}
