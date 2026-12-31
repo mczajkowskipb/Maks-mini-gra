@@ -103,7 +103,7 @@ async function konto(){
 
 // --- wąż i jabłka ---
 function tor(){
-  const w=$('tor').clientWidth,h=138,N=MISJE.length,x=i=>30+(w-60)*(i+1)/N*.985,y=X=>78+22*Math.sin(X/w*Math.PI*5);
+  const w=$('tor').clientWidth;if(!w)return;const h=138,N=MISJE.length,x=i=>30+(w-60)*(i+1)/N*.985,y=X=>78+22*Math.sin(X/w*Math.PI*5);
   const last=Math.max(-1,...zadania.map((m,i)=>st.done[m.id]?i:-1));
   const hx=last<0?24:x(last),line=(a,b)=>{let s='';for(let X=a;X<=b;X+=4)s+=(s?'L':'M')+X.toFixed(1)+' '+y(X).toFixed(1);return s};
   const hy=y(hx),body=line(-20,Math.max(hx,-12));
