@@ -326,7 +326,7 @@ function stworek(X,Y,r,skin,a,idzie,f){const[c,d]=SKINY[skin],k=idzie?Math.sin(f
   const ex=Math.cos(a)*3,ey=Math.sin(a)*2-2;for(const s of[-6,6]){if(skin!=='ninja'){x.fillStyle='#fff';x.beginPath();x.arc(s,-2,5,0,TAU);x.fill()}x.fillStyle='#10202f';x.beginPath();x.arc(s+ex,ey,2.6,0,TAU);x.fill()}
   if(skin==='pirat'){x.fillStyle=d;x.beginPath();x.arc(0,-6,r,Math.PI,0);x.fill();ko(d,-r-2,-5+k*.5,4,3);for(const[X,Y]of[[-7,-13],[1,-16],[8,-11]])ko('#fff',X,Y,1.8);x.strokeStyle='#10202f';x.lineWidth=2;x.beginPath();x.moveTo(-r,-6);x.lineTo(r,-1);x.stroke();ko('#10202f',6,-2,5.5)}
   if(skin==='rycerz'){x.fillStyle=d;x.fillRect(-r,-9,2*r,3);x.fillRect(-r,3,2*r,3);x.fillRect(-1.5,-9,3,22);tr('#e8413c',[-3,-r],[0,-r-14],[10,-r-9],[3,-r])}
-  if(SKINY[skin]?.[2]){x.fillStyle=SKINY[skin][2];for(let q=0;q<6;q++){x.beginPath();x.arc(Math.cos(q*2.1)*r*.5,Math.sin(q*2.7+.4)*r*.35-r*.1,r*.16,0,TAU);x.fill()}}
+  if(SKINY[skin]?.[2]){x.fillStyle=SKINY[skin][2];for(let q=0;q<6;q++){x.beginPath();x.arc(Math.cos(q*2.1)*r*.5,Math.sin(q*2.7+.4)*r*.35-r*.1,r*.16,0,TAU);x.fill()}x.fillStyle='#10202f';x.beginPath();x.arc(-r*.35,-r*.15,r*.14,0,TAU);x.arc(r*.35,-r*.15,r*.14,0,TAU);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(-r*.3,-r*.2,r*.05,0,TAU);x.arc(r*.4,-r*.2,r*.05,0,TAU);x.fill();x.fillStyle='rgba(255,255,255,.4)';x.beginPath();x.ellipse(0,-r*.55,r*.55,r*.2,0,0,TAU);x.fill();x.strokeStyle='#10202f';x.lineWidth=2;x.beginPath();x.arc(0,0,r,0,TAU);x.stroke()}
   x.restore()}
 // wygląd potworów: wszystko liczone od promienia r, więc boss to ten sam potwór, tylko większy i w koronie
 const POTWORY={
