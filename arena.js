@@ -46,7 +46,7 @@ function uderz(m,d){m.hp-=d;m.hit=.1;if(m.hp<=0&&g.mur.delete(m.x+','+m.y)){iskr
 function odepchnij(o,r,sila=0){for(const m of g.mur.values()){const q=styk(m,o),d=dist(q,o);if(d>=r)continue;if(sila)uderz(m,sila);
   if(d>0){o.x=q.x+(o.x-q.x)/d*r;o.y=q.y+(o.y-q.y)/d*r}else{const a=Math.atan2(o.y-m.y*K-20,o.x-m.x*K-20);o.x+=Math.cos(a)*r;o.y+=Math.sin(a)*r}}}
 // E: ściana tam, gdzie celujesz; jeśli już stoi, zabierasz ją
-function buduj(usun){const p=g.p;if(g.kon||g.t<1.2)return;for(const o of[36,50,64]){const X=Math.floor((p.x+Math.cos(p.a)*o)/K),Y=Math.floor((p.y+Math.sin(p.a)*o)/K),m=g.mur.get(X+','+Y);
+function buduj(usun){const p=g.p;if(g.kon||g.t<1.2)return;for(const o of[36,50,64]){let X=Math.floor((p.x+Math.cos(p.a)*o)/K),Y=Math.floor((p.y+Math.sin(p.a)*o)/K);X=Math.min(KX-1,Math.max(0,X));Y=Math.min(KY-1,Math.max(0,Y));const m=g.mur.get(X+','+Y);
   if(usun?!m:m)continue;if(usun){g.mur.delete(X+','+Y);g.bud++;ton(260,.1,'square',.04,160);return}
   if(!g.bud)continue;if(postaw(X,Y,u.mat)){g.bud--;ton(200,.12,'square',.06,420);return}}
   if(!usun&&!g.bud&&!(g.brak>g.t)){g.brak=g.t+1;tekst('BRAK ŚCIAN',p.x,p.y-28,'#ff8a80')}}
