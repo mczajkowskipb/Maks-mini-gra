@@ -267,7 +267,7 @@ function krok(dt){
     if(b.bum&&d<b.r+17&&b.hp>0){b.hp=0;wybuch(b.x,b.y,55);}
     if(d<b.r+15&&!(b.klej>0)&&!(g.nie>0)){boli(Math.round(((b.boss?20:10)+(u.bk?5:0))*(b.sila||1)));b.x-=Math.cos(a)*(b.boss?0:30);b.y-=Math.sin(a)*(b.boss?0:30)}
     if(!b.lata)odepchnij(b,b.r,(b.boss?400:25)*dt);
-    if(b.cd<=0&&(b.str||b.boss)&&!(g.nie>0)){const vs=u.bk?185:135;
+    if(b.cd<=0&&(b.str||b.boss)&&!(g.nie>0)){const vs=(u.bk?185:135)*1.12;
       if(b.boss){b.cd=Math.max(sw?.95:.65,(b.hp<b.mx/2?1.1:1.7)-(u.bk?.2:0)-(sw?.03:.07)*(b.lvl-1))*(sw?R(.8,1.5):1);atakBossa(b,vs)}
       else{b.cd=(sw?R(.9,2.7):R(1.4,2.2))*(u.bk?.55:1);const n=b.ile||1,q=Math.atan2(p.y-b.y,p.x-b.x)+(sw?R(-.16,.16):0)-(n-1)*.14;for(let i=0;i<n;i++)strzalWroga(b,q+i*.28,vs*(sw?R(.8,1.25):1))}}}
   for(let i=0;i<g.bo.length;i++)for(let j=i+1;j<g.bo.length;j++){const a=g.bo[i],b=g.bo[j],d=dist(a,b)||1,o=(a.r+b.r-d)/2;if(o>0){const q=(a.x-b.x)/d*o,w=(a.y-b.y)/d*o;a.x+=q;a.y+=w;b.x-=q;b.y-=w}}
