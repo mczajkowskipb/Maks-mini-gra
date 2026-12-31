@@ -265,9 +265,9 @@ function krok(dt){
     if(b.szron>0){b.szron-=dt;b.szt-=dt;if(b.szt<=0){b.szt+=.5;rana(b,5);iskry(b.x,b.y,'#9be8ff',4,70)}}
     b.zim=Math.max(0,(b.zim||0)-dt);b.klej=Math.max(0,(b.klej||0)-dt);const v=(sw?b.v*mn:b.str&&d<170?0:b.v)*(b.zim>0?(b.boss?.6:.3):1)*(b.klej>0?0:1);b.x+=Math.cos(a)*v*dt;b.y+=Math.sin(a)*v*dt;
     if(b.bum&&d<b.r+17&&b.hp>0){b.hp=0;wybuch(b.x,b.y,55);}
-    if(d<b.r+15&&!(b.klej>0)){boli(Math.round(((b.boss?20:10)+(u.bk?5:0))*(b.sila||1)));b.x-=Math.cos(a)*(b.boss?0:30);b.y-=Math.sin(a)*(b.boss?0:30)}
+    if(d<b.r+15&&!(b.klej>0)&&!(g.nie>0)){boli(Math.round(((b.boss?20:10)+(u.bk?5:0))*(b.sila||1)));b.x-=Math.cos(a)*(b.boss?0:30);b.y-=Math.sin(a)*(b.boss?0:30)}
     if(!b.lata)odepchnij(b,b.r,(b.boss?400:25)*dt);
-    if(b.cd<=0&&(b.str||b.boss)){const vs=u.bk?185:135;
+    if(b.cd<=0&&(b.str||b.boss)&&!(g.nie>0)){const vs=u.bk?185:135;
       if(b.boss){b.cd=Math.max(sw?.95:.65,(b.hp<b.mx/2?1.1:1.7)-(u.bk?.2:0)-(sw?.03:.07)*(b.lvl-1))*(sw?R(.8,1.5):1);atakBossa(b,vs)}
       else{b.cd=(sw?R(1.2,3.6):R(1.8,2.8))*(u.bk?.55:1);const n=b.ile||1,q=Math.atan2(p.y-b.y,p.x-b.x)+(sw?R(-.16,.16):0)-(n-1)*.14;for(let i=0;i<n;i++)strzalWroga(b,q+i*.28,vs*(sw?R(.8,1.25):1))}}}
   for(let i=0;i<g.bo.length;i++)for(let j=i+1;j<g.bo.length;j++){const a=g.bo[i],b=g.bo[j],d=dist(a,b)||1,o=(a.r+b.r-d)/2;if(o>0){const q=(a.x-b.x)/d*o,w=(a.y-b.y)/d*o;a.x+=q;a.y+=w;b.x-=q;b.y-=w}}
@@ -476,6 +476,9 @@ return{reset,stop,podglad,podgladZw,powieksz:()=>{pole=document.getElementById('
     sciana:(X,Y)=>{X=Math.round(licz(X,-1,99));Y=Math.round(licz(Y,-1,99));if(X<0||X>=KX||Y<0||Y>=KY)throw new Sk.builtin.ValueError(`Kratka (${X}, ${Y}) jest poza mapą. Pierwsza liczba: od 0 do 15, druga: od 0 do 9.`);if(gotowe)postaw(X,Y,u.mat);else u.mury.push([X,Y,u.mat])},
     napis:t=>{if(gotowe)tekst(String(t).slice(0,24),W/2,H/2-60,'#ffd43b',38)},wybuch:()=>{if(gotowe)wybuch(g.p.x,g.p.y,150,40)},lecz:(n=20)=>{if(gotowe)g.p.hp=Math.min(g.max,g.p.hp+licz(n,0,100))},pokonane:()=>gotowe?g.pok:0},
   gdy(f){u.cb=f},gdyFala(f){u.cbf=f},graj:start};
+addEventListener('keydown',e=>{if(!g||!g.t)return;if(g.dol){const i={KeyZ:0,KeyX:1,KeyC:2,Escape:3}[e.code];if(i===undefined)return;e.preventDefault();e.stopImmediatePropagation();if(i===3){g.dol=false;return}
+  if(i===0)g.p.hp=g.max;if(i===1)g.fast=10;if(i===2)g.tar=3;g.dol=false;g.dolUzyte=true;return}
+  if(e.code==='KeyU'&&!g.dolUzyte&&g.pkt>=300&&!g.kon&&g.t>1.2&&!g.otw){e.preventDefault();g.pkt-=300;g.dol=true}},true);
 })();
 // moduł widoczny w Pythonie
 window.ARENA_MODUL=`var $builtinmodule=function(){var m={__name__:new Sk.builtin.str("arena")},A=window.Arena;
@@ -485,6 +488,3 @@ m.gdy_fala=new Sk.builtin.func(function(f){A.gdyFala(f);return Sk.builtin.none.n
 m.start=new Sk.builtin.func(function(){return Sk.misceval.promiseToSuspension(A.graj(document.getElementById("arena")).then(function(r){window.ARENA_WYNIK(r);return Sk.builtin.none.none$}))});
 return m};`;
 
-addEventListener('keydown',e=>{if(!g||!g.t)return;if(g.dol){const i={KeyZ:0,KeyX:1,KeyC:2,Escape:3}[e.code];if(i===undefined)return;e.preventDefault();e.stopImmediatePropagation();if(i===3){g.dol=false;return}
-  if(i===0)g.p.hp=g.max;if(i===1)g.fast=10;if(i===2)g.tar=3;g.dol=false;g.dolUzyte=true;return}
-  if(e.code==='KeyU'&&!g.dolUzyte&&g.pkt>=300&&!g.kon&&g.t>1.2&&!g.otw){e.preventDefault();g.pkt-=300;g.dol=true}},true);
