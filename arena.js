@@ -48,7 +48,7 @@ function buduj(usun){const p=g.p;if(g.kon||g.t<1.2)return;for(const o of[36,50,6
   if(usun?!m:m)continue;if(usun){g.mur.delete(X+','+Y);g.bud++;ton(260,.1,'square',.04,160);return}
   if(!g.bud)continue;if(postaw(X,Y,u.mat)){g.bud--;ton(200,.12,'square',.06,420);return}}
   if(!usun&&!g.bud&&!(g.brak>g.t)){g.brak=g.t+1;tekst('BRAK ŚCIAN',p.x,p.y-28,'#ff8a80')}}
-function wybuch(X,Y,r=75,dmg=0){g.fale.push({x:X,y:Y,r:0,m:r,z:1});const d=r>=130;iskry(X,Y,'#ffb142',d?40:22,d?420:260);if(d)iskry(X,Y,'#ff5252',20,300);g.trz=d?14:8;ton(d?110:160,d?.6:.35,'sawtooth',.08,d?25:40);if(dmg)for(const b of g.bo)if(dist(b,{x:X,y:Y})<r+b.r)rana(b,dmg)}
+function wybuch(X,Y,r=75,dmg=0){ton(r>=130?70:95,r>=130?.45:.25,'sawtooth',.08,r>=130?30:45);g.fale.push({x:X,y:Y,r:0,m:r,z:1});const d=r>=130;iskry(X,Y,'#ffb142',d?40:22,d?420:260);if(d)iskry(X,Y,'#ff5252',20,300);g.trz=d?14:8;ton(d?110:160,d?.6:.35,'sawtooth',.08,d?25:40);if(dmg)for(const b of g.bo)if(dist(b,{x:X,y:Y})<r+b.r)rana(b,dmg)}
 // światy gry bez końca: co 5 fal inna mapa i inne potwory. w: jak często, z: życie, v: szybkość, d: siła, s: ile strzela
 const SWIATY=[
   {n:'BOTY',mapa:'las',bossy:[['','kolo','wezwij'],['pancernik','wachlarz','szarza']],strzal:'#ff4757',t:[{k:'',w:4},{k:'',w:3,s:1},{k:'maluch',w:2,z:.45,v:1.15,r:10,d:.6},{k:'pancernik',w:1,z:2.4,v:.65,r:21,d:1.4}]},
@@ -85,7 +85,7 @@ function nowyBot(){const s=Math.floor(R(0,4)),p=[[R(20,W-20),-20],[R(20,W-20),H+
 function rana(b,d){if(b.hp<=0)return;b.hp-=d*(g.moc>0?2:1);b.hit=.1;if(b.hp>0)return;
   g.pok++;g.cs=g.cz>0?g.cs+1:1;g.cz=1.6;const pkt=(b.boss?1000:100)*g.cs;g.pkt+=pkt;tekst('+'+pkt,b.x,b.y-18,'#fff176');if(g.cs>1)tekst('COMBO x'+g.cs,b.x,b.y-42,'#ff7eb6',24);
   iskry(b.x,b.y,b.boss?'#c56cf0':'#ff5252',b.boss?70:18,b.boss?380:210);g.trz=b.boss?18:4;ton(300+g.cs*70,.16,'square',.05,700+g.cs*90);
-  if(u.sklep.length||u.zs.length||u.ul.length){const m=b.boss?100:10;g.mon+=m;tekst('+'+m+' monet',b.x,b.y+14,'#ffd43b',15)}
+  if(u.sklep.length||u.zs.length||u.ul.length){const m=b.boss?100:10;g.mon+=m;ton(660,.1,'triangle',.06,1100);tekst('+'+m+' monet',b.x,b.y+14,'#ffd43b',15)}
   if(b.boss)wybuch(b.x,b.y,130);if(b.boss)g.pb=(g.pb||0)+1;if(b.boss&&u.bk&&!g.kon){skrzynka();skrzynka();g.p.hp=Math.min(g.max,g.p.hp+30);tekst('+30 ŻYCIA',g.p.x,g.p.y-30,'#7bed9f')}if(Math.random()<.12)skrzynka();
   if(b.dzieli)for(const q of[-1,1])g.nowe.push(potwor(SWIATY[1].t[2],b.x+q*12,b.y));
   if(!b.boss)wolaj()}
@@ -245,7 +245,7 @@ function rysujPsa(d){
   x.fillStyle='#2b1c10';x.beginPath();x.ellipse(14,-.6,2.4,1.9,0,0,TAU);x.fill();x.beginPath();x.arc(4.5,-3.6,1.6,0,TAU);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(5,-4.1,.55,0,TAU);x.fill();
   x.fillStyle='#bd7a28';x.beginPath();x.ellipse(-4,1+Math.abs(Math.sin(d.krok))*-1.5*bieg,3.8,7.5,.2+bieg*.35*Math.sin(d.krok*2),0,TAU);x.fill();x.restore();
   x.restore();pisz(d.n,d.x,d.y-29,12,'#ffe3a8')}
-function boli(d){const p=g.p;if(p.nt>0||g.kon||g.nie>0)return;if(g.tar>0){g.tar--;p.nt=.6;tekst('TARCZA: '+g.tar,p.x,p.y-24,'#49c8ff');ton(700,.12,'triangle',.06,400);return}p.hp-=d;p.nt=.6;g.trz=7;g.cs=0;ton(140,.2,'sawtooth',.07,60);iskry(p.x,p.y,'#fff',8);tekst('-'+d,p.x,p.y-24,'#ff8a80')}
+function boli(d){const p=g.p;if(p.nt>0||g.kon||g.nie>0)return;if(g.tar>0){g.tar--;p.nt=.6;tekst('TARCZA: '+g.tar,p.x,p.y-24,'#49c8ff');ton(700,.12,'triangle',.06,400);return}p.hp-=d;ton(180,.12,'square',.07,90);p.nt=.6;g.trz=7;g.cs=0;ton(140,.2,'sawtooth',.07,60);iskry(p.x,p.y,'#fff',8);tekst('-'+d,p.x,p.y-24,'#ff8a80')}
 function krok(dt){
   if(g.otw)return;const p=g.p,k=g.kl;g.t+=dt;if(g.t<1.2)return;
   let dx=(k.has('right')?1:0)-(k.has('left')?1:0),dy=(k.has('down')?1:0)-(k.has('up')?1:0);
